@@ -3,113 +3,637 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZLPawn Studio — Software &amp; AI Workflow Engineering</title>
-  <meta name="description" content="Independent software engineering, developer tooling, and AI workflow automation studio." />
+  <title>ZLPawn Studio — Software Engineering &amp; AI Workflow Automation</title>
+  <meta name="description" content="ZLPawn Studio is an independent software engineering studio building developer tooling, API protocol gateways, MCP integrations, and workflow automation systems." />
+  <meta name="keywords" content="software engineering, AI workflow automation, developer tools, API gateway, MCP integration, backend engineering" />
+  <meta property="og:title" content="ZLPawn Studio — Software Engineering &amp; AI Workflow Automation" />
+  <meta property="og:description" content="Independent software engineering studio specializing in developer tooling, API gateways, and workflow automation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zlpawn.github.io/" />
+  <link rel="canonical" href="https://zlpawn.github.io/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ZLPawn Studio",
+    "url": "https://zlpawn.github.io/",
+    "description": "Independent software engineering studio specializing in developer tooling, API protocol gateways, and workflow automation.",
+    "sameAs": [
+      "https://github.com/zlpawn"
+    ]
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --border: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-strong: #0ea5e9;
+      --radius: 14px;
+      --max: 1080px;
     }
     @media (prefers-color-scheme: light) {
       :root {
         --bg: #f8fafc;
-        --card: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --border: rgba(15, 23, 42, 0.1);
         --text: #0f172a;
         --muted: #475569;
         --accent: #0284c7;
+        --accent-soft: rgba(2, 132, 199, 0.1);
+        --accent-strong: #0369a1;
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 4rem 1.5rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    main {
-      max-width: 760px;
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: 100%;
+      max-width: var(--max);
       margin: 0 auto;
+      padding: 0 1.5rem;
     }
-    header {
-      margin-bottom: 3rem;
+
+    /* Navigation */
+    header.nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
     }
-    .tag {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
     }
-    h1 {
-      font-size: 2.25rem;
-      line-height: 1.2;
-      margin-bottom: 1rem;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
     }
-    p.lead {
-      font-size: 1.1rem;
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+    @media (prefers-color-scheme: light) {
+      .btn-primary { color: #ffffff; }
+    }
+    .btn-primary:hover { background: var(--accent-strong); }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin-bottom: 1.25rem;
+    }
+    .hero p.lead {
+      font-size: 1.14rem;
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
       margin-bottom: 3rem;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 12px;
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
       padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
     }
-    .card h2 {
-      font-size: 1.05rem;
+    .metric strong {
+      display: block;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .metric span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      margin-bottom: 2.25rem;
+      max-width: 660px;
+    }
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
       margin-bottom: 0.5rem;
     }
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
     .card p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--muted);
     }
-    footer {
-      font-size: 0.9rem;
+    .card-meta {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: var(--surface-2);
       color: var(--muted);
-      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      border: 1px solid var(--border);
+    }
+
+    /* Process */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+    .step-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 780px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+    details.faq-item p {
+      margin-top: 0.75rem;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* CTA / Contact */
+    .cta-box {
+      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .cta-box h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .cta-box p {
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-col h4 {
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
       padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 720px) {
+      .nav-links a:not(.btn) { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding: 4rem 0 3rem; }
+      .cta-box { padding: 1.75rem; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="tag">Independent Software Studio</div>
-      <h1>ZLPawn Studio</h1>
-      <p class="lead">Building lightweight developer tools, API protocol gateways, and practical workflow automation for modern engineering teams.</p>
-    </header>
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">Z</span>
+        <span>ZLPawn Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#projects">Open Source</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#contact">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="grid" aria-label="Focus Areas">
-      <article class="card">
-        <h2>Developer Tooling</h2>
-        <p>Cross-platform CLI utilities and local-first productivity environments tailored for coding workflows.</p>
-      </article>
-      <article class="card">
-        <h2>API &amp; Protocol Gateways</h2>
-        <p>High-performance routing, protocol translation, and telemetry for distributed model endpoints.</p>
-      </article>
-      <article class="card">
-        <h2>Workflow Automation</h2>
-        <p>Reliable browser and backend integration pipelines that connect product data with daily operations.</p>
-      </article>
+  <main id="top">
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <div class="pill">Software Engineering &amp; AI Workflow Automation</div>
+        <h1>Practical engineering for modern developer tools and AI pipelines.</h1>
+        <p class="lead">
+          ZLPawn Studio designs and builds reliable backend services, Model Context Protocol (MCP) integrations,
+          API routing gateways, and lightweight automation tools for small engineering teams and independent builders.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">Explore Services</a>
+          <a class="btn btn-secondary" href="https://github.com/zlpawn" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
+        </div>
+
+        <div class="metrics" aria-label="Studio focus highlights">
+          <div class="metric">
+            <strong>Java &amp; Node.js</strong>
+            <span>Core backend &amp; CLI stack</span>
+          </div>
+          <div class="metric">
+            <strong>MCP &amp; REST</strong>
+            <span>Tooling &amp; protocol integration</span>
+          </div>
+          <div class="metric">
+            <strong>Local-First</strong>
+            <span>Privacy-aware automation design</span>
+          </div>
+          <div class="metric">
+            <strong>End-to-End</strong>
+            <span>Architecture, build, and delivery</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      <p>&copy; 2026 ZLPawn Studio &middot; Software Engineering &amp; Consulting</p>
-    </footer>
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Capabilities</div>
+          <h2>What we build</h2>
+          <p>Focused engineering engagements that turn fragmented APIs and manual workflows into maintainable systems.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Developer Tooling &amp; CLIs</h3>
+            <p>Cross-platform command-line tools, IDE extensions, and local utilities designed to shorten feedback loops for daily engineering work.</p>
+            <div class="tag-row">
+              <span class="chip">Node.js</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Python</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>API &amp; Protocol Gateways</h3>
+            <p>Lightweight routing proxies that unify heterogeneous LLM and SaaS APIs behind consistent interfaces, retry policies, and usage tracking.</p>
+            <div class="tag-row">
+              <span class="chip">OpenAI API</span>
+              <span class="chip">HTTP/SSE</span>
+              <span class="chip">SQLite</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>MCP Server Integrations</h3>
+            <p>Spring Boot and Node.js Model Context Protocol adapters connecting internal services, databases, and knowledge bases to AI assistants.</p>
+            <div class="tag-row">
+              <span class="chip">Spring Boot</span>
+              <span class="chip">MCP</span>
+              <span class="chip">JSON-RPC</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Workflow Automation</h3>
+            <p>Scheduled data pipelines, browser automation tasks, and webhook bridges that eliminate repetitive operational overhead.</p>
+            <div class="tag-row">
+              <span class="chip">Playwright</span>
+              <span class="chip">CDP</span>
+              <span class="chip">Webhooks</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Backend Architecture Review</h3>
+            <p>Targeted design reviews, performance profiling, and pragmatic refactoring plans for Java microservices and API backends.</p>
+            <div class="tag-row">
+              <span class="chip">Java</span>
+              <span class="chip">Microservices</span>
+              <span class="chip">PostgreSQL</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Usage Telemetry &amp; Analytics</h3>
+            <p>Lightweight dashboards and structured logging for monitoring API latency, error rates, token consumption, and integration health.</p>
+            <div class="tag-row">
+              <span class="chip">Metrics</span>
+              <span class="chip">Cost Control</span>
+              <span class="chip">Alerting</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Selected Work</div>
+          <h2>Public repositories &amp; technical focus</h2>
+          <p>A snapshot of open-source experiments and architecture patterns maintained by ZLPawn Studio.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Spring MCP</h3>
+            <p>An open-source exploration of exposing Spring-based backend services and structured tools through the Model Context Protocol for seamless AI client integration.</p>
+            <div class="tag-row">
+              <span class="chip">Java</span>
+              <span class="chip">Spring</span>
+              <span class="chip">Open Source</span>
+            </div>
+            <a class="card-meta" href="https://github.com/zlpawn/spring-mcp" target="_blank" rel="noopener noreferrer">View repository &rarr;</a>
+          </article>
+          <article class="card">
+            <h3>AI Gateway &amp; Routing Patterns</h3>
+            <p>Reference architectures for isolating API credentials from routing configs, translating request schemas across providers, and tracking local token usage.</p>
+            <div class="tag-row">
+              <span class="chip">Protocol Adapter</span>
+              <span class="chip">Secret Isolation</span>
+              <span class="chip">Telemetry</span>
+            </div>
+            <a class="card-meta" href="https://github.com/zlpawn" target="_blank" rel="noopener noreferrer">Explore GitHub profile &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">How We Work</div>
+          <h2>A straightforward delivery process</h2>
+          <p>Small scopes, clear deliverables, and maintainable code that your team can operate immediately.</p>
+        </div>
+        <div class="steps">
+          <article class="card">
+            <span class="step-num">STEP 01</span>
+            <h3>Discovery &amp; Scoping</h3>
+            <p>Map existing workflows, API constraints, and success metrics into a concise technical specification.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">STEP 02</span>
+            <h3>Prototype &amp; Verify</h3>
+            <p>Deliver an end-to-end vertical slice early to validate integrations, edge cases, and latency.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">STEP 03</span>
+            <h3>Harden &amp; Document</h3>
+            <p>Add configuration isolation, error handling, observability, and clear operational runbooks.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">STEP 04</span>
+            <h3>Handoff &amp; Support</h3>
+            <p>Transition source code and automation pipelines cleanly with ongoing iteration as requirements evolve.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">FAQ</div>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What types of teams do you work with?</summary>
+            <p>We primarily support independent builders, startups, and small engineering teams looking to build internal developer tools, API integrations, or reliable AI workflow pipelines.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which technology stacks do you specialize in?</summary>
+            <p>Our core stack spans Java (Spring Boot), Node.js / TypeScript, Python, SQLite / PostgreSQL, and browser/API automation tooling.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do projects emphasize security and secret management?</summary>
+            <p>Yes. All routing and automation tools follow strict separation between public configuration and runtime secrets, using environment references and least-privilege API scopes.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Need help automating a workflow?</h2>
+            <p>Reach out through GitHub to discuss tooling, MCP integrations, backend architecture reviews, or custom automation builds.</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/zlpawn" target="_blank" rel="noopener noreferrer">Connect on GitHub</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>ZLPawn Studio</h4>
+          <p>Independent software engineering studio focused on practical developer tooling, API protocol gateways, and workflow automation.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Open Source</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Links</h4>
+          <ul>
+            <li><a href="https://github.com/zlpawn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zlpawn/spring-mcp" target="_blank" rel="noopener noreferrer">Spring MCP</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ZLPawn Studio. All rights reserved.</span>
+        <span>Software Engineering &amp; AI Workflow Automation</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
